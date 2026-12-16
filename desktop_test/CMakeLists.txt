@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(core_test LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+file(GLOB CORE_SRC ../app/src/main/cpp/core/*.cpp)
+add_executable(core_test main.cpp ${CORE_SRC})
+target_include_directories(core_test PRIVATE ../app/src/main/cpp/core)

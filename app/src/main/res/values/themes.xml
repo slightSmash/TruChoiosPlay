@@ -1,0 +1,4 @@
+<resources>
+    <!-- Dark base theme: the app is always dark, whatever the system setting is -->
+    <style name="Theme.TruChoiosPlay" parent="android:Theme.Material.NoActionBar" />
+</resources>

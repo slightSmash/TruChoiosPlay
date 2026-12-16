@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resizable home-screen widget: drag its corners on the home screen to resize. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="70dp"
+    android:minResizeWidth="200dp"
+    android:minResizeHeight="56dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_player"
+    android:configure="com.slightsmash.truchoiosplay.WidgetSettingsActivity"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" />
