@@ -8,13 +8,13 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
-import com.example.truchoiosplay.R
+import com.slightsmash.truchoiosplay.R
 
 /** Builds what the widget shows and wires its buttons. Nothing here touches C++. */
 object WidgetUpdater {
-    const val ACTION_PLAY_PAUSE = "com.example.truchoiosplay.widget.PLAY_PAUSE"
-    const val ACTION_NEXT = "com.example.truchoiosplay.widget.NEXT"
-    const val ACTION_PREVIOUS = "com.example.truchoiosplay.widget.PREVIOUS"
+    const val ACTION_PLAY_PAUSE = "com.slightsmash.truchoiosplay.widget.PLAY_PAUSE"
+    const val ACTION_NEXT = "com.slightsmash.truchoiosplay.widget.NEXT"
+    const val ACTION_PREVIOUS = "com.slightsmash.truchoiosplay.widget.PREVIOUS"
 
     private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 

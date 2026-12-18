@@ -200,7 +200,7 @@ static void runHook(const char* name, F f) {
 extern "C" {
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_initialize(
+Java_com_slightsmash_truchoiosplay_NativeBridge_initialize(
         JNIEnv* env, jobject, jstring jdir, jobject jhost) {
     env->GetJavaVM(&gVm);
     const std::string dir = toStd(env, jdir);
@@ -209,112 +209,112 @@ Java_com_example_truchoiosplay_NativeBridge_initialize(
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onAppStarted(JNIEnv*, jobject) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onAppStarted(JNIEnv*, jobject) {
     runHook("onAppStarted", [&] { gApp.onAppStarted(); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSongPicked(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSongPicked(
         JNIEnv* env, jobject, jstring jsong, jstring jsource) {
     const std::string song = toStd(env, jsong), source = toStd(env, jsource);
     runHook("onSongPicked", [&] { gApp.onSongPicked(song, source); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onFolderOpened(JNIEnv* env, jobject, jstring jpath) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onFolderOpened(JNIEnv* env, jobject, jstring jpath) {
     const std::string path = toStd(env, jpath);
     runHook("onFolderOpened", [&] { gApp.onFolderOpened(path); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlaylistOpened(JNIEnv* env, jobject, jstring jpath) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlaylistOpened(JNIEnv* env, jobject, jstring jpath) {
     const std::string path = toStd(env, jpath);
     runHook("onPlaylistOpened", [&] { gApp.onPlaylistOpened(path); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlayPressed(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlayPressed(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onPlayPressed", [&] { gApp.onPlayPressed(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPausePressed(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPausePressed(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onPausePressed", [&] { gApp.onPausePressed(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onNextPressed(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onNextPressed(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onNextPressed", [&] { gApp.onNextPressed(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPreviousPressed(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPreviousPressed(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onPreviousPressed", [&] { gApp.onPreviousPressed(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSeekChanged(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSeekChanged(
         JNIEnv* env, jobject, jstring jsong, jlong positionMs, jlong durationMs) {
     const std::string song = toStd(env, jsong);
     runHook("onSeekChanged", [&] { gApp.onSeekChanged(song, positionMs, durationMs); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSongStarted(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSongStarted(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onSongStarted", [&] { gApp.onSongStarted(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSongFinished(JNIEnv* env, jobject, jstring jsong) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSongFinished(JNIEnv* env, jobject, jstring jsong) {
     const std::string song = toStd(env, jsong);
     runHook("onSongFinished", [&] { gApp.onSongFinished(song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onQueueEnded(JNIEnv*, jobject) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onQueueEnded(JNIEnv*, jobject) {
     runHook("onQueueEnded", [&] { gApp.onQueueEnded(); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlaybackError(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlaybackError(
         JNIEnv* env, jobject, jstring jsong, jstring jmessage) {
     const std::string song = toStd(env, jsong), message = toStd(env, jmessage);
     runHook("onPlaybackError", [&] { gApp.onPlaybackError(song, message); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlaylistCreated(JNIEnv* env, jobject, jstring jpath) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlaylistCreated(JNIEnv* env, jobject, jstring jpath) {
     const std::string path = toStd(env, jpath);
     runHook("onPlaylistCreated", [&] { gApp.onPlaylistCreated(path); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlaylistRenamed(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlaylistRenamed(
         JNIEnv* env, jobject, jstring jpath, jstring jtitle) {
     const std::string path = toStd(env, jpath), title = toStd(env, jtitle);
     runHook("onPlaylistRenamed", [&] { gApp.onPlaylistRenamed(path, title); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onPlaylistDeleted(JNIEnv* env, jobject, jstring jpath) {
+Java_com_slightsmash_truchoiosplay_NativeBridge_onPlaylistDeleted(JNIEnv* env, jobject, jstring jpath) {
     const std::string path = toStd(env, jpath);
     runHook("onPlaylistDeleted", [&] { gApp.onPlaylistDeleted(path); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSongAddedToPlaylist(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSongAddedToPlaylist(
         JNIEnv* env, jobject, jstring jpl, jstring jsong) {
     const std::string pl = toStd(env, jpl), song = toStd(env, jsong);
     runHook("onSongAddedToPlaylist", [&] { gApp.onSongAddedToPlaylist(pl, song); });
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_truchoiosplay_NativeBridge_onSongRemovedFromPlaylist(
+Java_com_slightsmash_truchoiosplay_NativeBridge_onSongRemovedFromPlaylist(
         JNIEnv* env, jobject, jstring jpl, jstring jsong) {
     const std::string pl = toStd(env, jpl), song = toStd(env, jsong);
     runHook("onSongRemovedFromPlaylist", [&] { gApp.onSongRemovedFromPlaylist(pl, song); });

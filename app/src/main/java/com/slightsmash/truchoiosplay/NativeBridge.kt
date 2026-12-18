@@ -2,7 +2,7 @@ package com.slightsmash.truchoiosplay
 
 /**
  * Kotlin -> C++ : one `external fun` per hook in core/MusicApp.h.
- * Each one must match a function named Java_com_example_truchoiosplay_NativeBridge_<name>
+ * Each one must match a function named Java_com_slightsmash_truchoiosplay_NativeBridge_<name>
  * in truchoiosplay.cpp. Don't call these directly from UI code: use NativeEvents
  * (it runs them on a background thread so C++ can never freeze the UI).
  */
